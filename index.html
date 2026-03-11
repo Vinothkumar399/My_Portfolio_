@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinothkumar S — Mobile App Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf8f4;
+  --white: #ffffff;
+  --ink: #0f0e0c;
+  --ink2: #2d2b28;
+  --muted: #8a8680;
+  --lime: #c8f53a;
+  --blue: #3b5bff;
+  --coral: #ff5c3b;
+  --purple: #7c5cfc;
+  --pink: #ff6eb4;
+  --card: rgba(255,255,255,0.7);
+  --border: rgba(0,0,0,0.07);
+  --shadow: 0 2px 24px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.13);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* BLOBS */
+.blob-field { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.3; animation: drift 14s ease-in-out infinite; }
+.blob1 { width: 550px; height: 550px; background: #c8f53a; top: -120px; left: -180px; animation-delay: 0s; }
+.blob2 { width: 450px; height: 450px; background: #3b5bff; top: 25%; right: -120px; animation-delay: -5s; }
+.blob3 { width: 380px; height: 380px; background: #ff6eb4; bottom: 5%; left: 15%; animation-delay: -10s; }
+@keyframes drift {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  33%{ transform:translate(25px,-18px) scale(1.04); }
+  66%{ transform:translate(-18px,25px) scale(0.96); }
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 1.2rem; left: 50%; transform: translateX(-50%);
+  z-index: 1000;
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.5rem 0.7rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+}
+.nav-logo {
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 0.9rem;
+  background: var(--ink); color: var(--cream);
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: -0.03em; margin-right: 0.4rem; flex-shrink: 0;
+}
+.nav-links { display: flex; gap: 0.1rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+  padding: 0.42rem 0.9rem; border-radius: 100px; transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--ink); background: var(--cream); }
+.nav-hire { background: var(--ink) !important; color: var(--cream) !important; }
+.nav-hire:hover { background: var(--blue) !important; color: white !important; }
+
+/* PAGE */
+.page { position: relative; z-index: 1; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 9rem 2rem 5rem;
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: white; border: 1px solid var(--border); border-radius: 100px;
+  padding: 0.45rem 1.1rem; font-size: 0.78rem; font-weight: 600;
+  color: var(--muted); margin-bottom: 2rem; box-shadow: var(--shadow);
+}
+.dot-green { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.hero h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  font-weight: 800; line-height: 0.97;
+  letter-spacing: -0.04em; color: var(--ink);
+  margin-bottom: 1.8rem;
+}
+.pill-lime {
+  display: inline-block; background: var(--lime); color: var(--ink);
+  border-radius: 100px; padding: 0.05em 0.35em; font-style: italic;
+}
+.pill-blue {
+  display: inline-block; background: var(--blue); color: white;
+  border-radius: 100px; padding: 0.05em 0.35em; font-style: italic;
+}
+.hero-desc {
+  color: var(--muted); font-size: 1.05rem; max-width: 480px;
+  margin: 0 auto 2.8rem; line-height: 1.75;
+}
+.stats-row {
+  display: flex; gap: 1px; background: rgba(0,0,0,0.06);
+  border: 1px solid var(--border); border-radius: 18px;
+  overflow: hidden; margin-bottom: 2.5rem; box-shadow: var(--shadow);
+}
+.stat-box { background: white; padding: 1.2rem 2.2rem; flex: 1; text-align: center; }
+.stat-n {
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 2rem;
+  font-weight: 800; color: var(--ink); line-height: 1;
+}
+.stat-l { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.2rem; font-weight: 600; }
+.cta-row { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+.btn-dark {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink); color: white;
+  padding: 0.85rem 1.9rem; border-radius: 100px;
+  text-decoration: none; font-weight: 700; font-size: 0.88rem;
+  transition: all 0.25s; box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.btn-dark:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,91,255,0.3); }
+.btn-out {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: white; color: var(--ink);
+  padding: 0.85rem 1.9rem; border-radius: 100px;
+  text-decoration: none; font-weight: 600; font-size: 0.88rem;
+  border: 1px solid var(--border); transition: all 0.25s; box-shadow: var(--shadow);
+}
+.btn-out:hover { background: var(--cream); transform: translateY(-2px); }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+/* SECTION WRAP */
+.sw { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+.sh { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.stag {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--blue); background: rgba(59,91,255,0.08); border: 1px solid rgba(59,91,255,0.15);
+  padding: 0.22rem 0.8rem; border-radius: 100px;
+}
+.stitle {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800;
+  color: var(--ink); letter-spacing: -0.03em; line-height: 1.1;
+}
+
+/* BENTO SKILLS */
+.bento { display: grid; grid-template-columns: repeat(12,1fr); gap: 1rem; }
+.bc { background: white; border: 1px solid var(--border); border-radius: 22px; padding: 1.7rem; box-shadow: var(--shadow); transition: all 0.3s cubic-bezier(.34,1.56,.64,1); }
+.bc:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow-lg); }
+.c4 { grid-column: span 4; }
+.c3 { grid-column: span 3; }
+.c6 { grid-column: span 6; }
+.bico { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 0.9rem; }
+.l-lime{background:#eefcb0;} .l-blue{background:#dde5ff;} .l-pink{background:#ffe8f4;} .l-coral{background:#ffe5e0;} .l-purple{background:#ede8ff;} .l-yellow{background:#fff7d6;}
+.bcat { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.8rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag { background: var(--cream); border: 1px solid rgba(0,0,0,0.07); border-radius: 7px; padding: 0.22rem 0.6rem; font-size: 0.77rem; font-weight: 600; color: var(--ink2); }
+.bc-blue { background: var(--blue); border-color: var(--blue); }
+.bc-blue .big { font-family:'Bricolage Grotesque',sans-serif; font-size: 3.2rem; font-weight: 800; color: white; line-height: 1; letter-spacing: -0.04em; }
+.bc-blue .big em { color: var(--lime); font-style: normal; }
+.bc-blue .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; line-height: 1.4; }
+
+/* PROJECTS */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 1.1rem; }
+.pcard { background: white; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; transition: all 0.3s; box-shadow: var(--shadow); }
+.pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(59,91,255,0.12); }
+.pimg {
+  width: 100%; height: 200px; display: flex; align-items: center;
+  justify-content: center; font-size: 3.5rem; position: relative; overflow: hidden;
+}
+.pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g1{background:linear-gradient(135deg,#e0f7fa,#b2ebf2,#80deea);}
+.g2{background:linear-gradient(135deg,#ede7f6,#d1c4e9,#b39ddb);}
+.g3{background:linear-gradient(135deg,#fffde7,#fff9c4,#fff176);}
+.g4{background:linear-gradient(135deg,#e8f5e9,#c8e6c9,#a5d6a7);}
+.g5{background:linear-gradient(135deg,#fce4ec,#f8bbd0,#f48fb1);}
+.pbody { padding: 1.4rem; }
+.ptype {
+  display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--blue); background: rgba(59,91,255,0.07); border: 1px solid rgba(59,91,255,0.12);
+  padding: 0.18rem 0.65rem; border-radius: 100px; margin-bottom: 0.6rem;
+}
+.pname { font-family:'Bricolage Grotesque',sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.45rem; letter-spacing: -0.02em; }
+.pdesc { color: var(--muted); font-size: 0.83rem; line-height: 1.65; margin-bottom: 0.9rem; }
+.pfeats { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.1rem; }
+.feat { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 0.18rem 0.55rem; font-size: 0.73rem; font-weight: 600; color: var(--ink2); }
+.pfooter { display: flex; justify-content: space-between; align-items: center; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+.pstack { font-size: 0.73rem; color: var(--muted); font-weight: 500; }
+.plive { font-size: 0.8rem; color: var(--blue); text-decoration: none; font-weight: 700; transition: letter-spacing 0.2s; }
+.plive:hover { letter-spacing: 0.03em; }
+
+/* EXPERIENCE */
+.expg { display: flex; flex-direction: column; gap: 1rem; }
+.ecard {
+  background: white; border: 1px solid var(--border); border-radius: 20px;
+  padding: 1.8rem 2rem; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 20px 1fr; gap: 1.3rem; align-items: start;
+  transition: all 0.25s;
+}
+.ecard:hover { transform: translateX(5px); box-shadow: var(--shadow-lg); }
+.edot-col { display: flex; flex-direction: column; align-items: center; padding-top: 0.35rem; }
+.edot { width: 13px; height: 13px; background: var(--blue); border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 0 0 3px rgba(59,91,255,0.18); flex-shrink: 0; }
+.eline { flex: 1; width: 2px; background: linear-gradient(to bottom, rgba(59,91,255,0.25), transparent); margin-top: 0.25rem; min-height: 20px; }
+.etop { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.25rem; }
+.erole { font-family:'Bricolage Grotesque',sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.edate { background: #eef2ff; color: var(--blue); font-size: 0.73rem; font-weight: 700; padding: 0.22rem 0.75rem; border-radius: 100px; border: 1px solid rgba(59,91,255,0.15); white-space: nowrap; }
+.eco { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.9rem; font-weight: 500; }
+.epts { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.epts li { font-size: 0.855rem; color: var(--ink2); padding-left: 1rem; position: relative; line-height: 1.6; }
+.epts li::before { content:'·'; position: absolute; left: 0; color: var(--blue); font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
+
+/* ACHIEVEMENTS */
+.achg { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+.acard { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 1.7rem; box-shadow: var(--shadow); transition: all 0.25s; }
+.acard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.aemoji { font-size: 1.9rem; margin-bottom: 0.7rem; display: block; }
+.anum { font-family:'Bricolage Grotesque',sans-serif; font-size: 2rem; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.3rem; }
+.albl { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+/* QUALS */
+.qg { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.qcard { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 1.7rem; box-shadow: var(--shadow); }
+.qlab { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--purple); background: rgba(124,92,252,0.06); border: 1px solid rgba(124,92,252,0.14); padding: 0.2rem 0.7rem; border-radius: 100px; display: inline-block; margin-bottom: 1rem; }
+.qname { font-family:'Bricolage Grotesque',sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: 0.3rem; }
+.qsub { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.clist { list-style: none; }
+.clist li { font-size: 0.855rem; color: var(--ink2); padding: 0.55rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+.clist li:last-child { border: none; }
+
+/* CONTACT */
+.cw { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+.ccard { background: var(--ink); color: white; border-radius: 26px; padding: 2.8rem; position: relative; overflow: hidden; }
+.ccard::before { content:''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; background: radial-gradient(circle,rgba(200,245,58,0.12),transparent); border-radius: 50%; }
+.ccard h3 { font-family:'Bricolage Grotesque',sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.7rem; line-height: 1.15; }
+.ccard p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.7; }
+.citems { display: flex; flex-direction: column; }
+.ci { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.ci:last-child { border: none; }
+.cico { width: 36px; height: 36px; background: rgba(255,255,255,0.07); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+.cval { font-size: 0.86rem; color: rgba(255,255,255,0.75); }
+.cval a { color: var(--lime); text-decoration: none; font-weight: 700; }
+.cside { display: flex; flex-direction: column; gap: 1rem; }
+.ctacard { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; box-shadow: var(--shadow); text-align: center; }
+.ctacard .cemoji { font-size: 2.2rem; margin-bottom: 0.7rem; display: block; }
+.ctacard h4 { font-family:'Bricolage Grotesque',sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+.ctacard p { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.5; }
+
+/* FOOTER */
+footer { background: var(--ink); color: rgba(255,255,255,0.35); text-align: center; padding: 2rem; font-size: 0.78rem; }
+footer strong { color: white; }
+
+/* SCROLL ANIM */
+.fu { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fu.vis { opacity: 1; transform: translateY(0); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+
+@media (max-width: 900px) {
+  nav { width: calc(100% - 2rem); top: 0.8rem; }
+  .nav-links a:not(.nav-hire) { display: none; }
+  .hero h1 { font-size: clamp(2.8rem, 9vw, 4.5rem); }
+  .stats-row { flex-direction: column; border-radius: 18px; }
+  .bento .bc { grid-column: span 12 !important; }
+  .pgrid { grid-template-columns: 1fr; }
+  .achg { grid-template-columns: 1fr 1fr; }
+  .qg { grid-template-columns: 1fr; }
+  .cw { grid-template-columns: 1fr; }
+  .ecard { grid-template-columns: 1fr; }
+  .edot-col { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="blob-field">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VK</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pill">
+    <span class="dot-green"></span>
+    Available for opportunities · Chennai, India
+  </div>
+  <h1>
+    Vinothkumar S<br>
+    <span class="pill-lime">Mobile</span> &amp; <span class="pill-blue">Frontend</span><br>
+    Developer
+  </h1>
+  <p class="hero-desc">
+    4+ years crafting cross-platform mobile apps with Ionic & Angular. Specialized in Healthcare & Education. 52+ production apps shipped to the App Store & Play Store.
+  </p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n">52+</div><div class="stat-l">Apps Deployed</div></div>
+    <div class="stat-box"><div class="stat-n">4+</div><div class="stat-l">Years Exp.</div></div>
+    <div class="stat-box"><div class="stat-n">30+</div><div class="stat-l">Android Apps</div></div>
+    <div class="stat-box"><div class="stat-n">22+</div><div class="stat-l">iOS Apps</div></div>
+  </div>
+  <div class="cta-row">
+    <a href="#projects" class="btn-dark">View My Work ↓</a>
+    <a href="#contact" class="btn-out">Get in Touch →</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="divider"></div>
+<div class="sw" id="skills">
+  <div class="sh fu"><span class="stag">Expertise</span><h2 class="stitle">Skills & Technologies</h2></div>
+  <div class="bento fu">
+    <div class="bc c4"><div class="bico l-lime">📱</div><div class="bcat">Mobile Dev</div><div class="tags"><span class="tag">Ionic</span><span class="tag">Capacitor</span><span class="tag">Cordova</span><span class="tag">iOS Deploy</span><span class="tag">Android Deploy</span></div></div>
+    <div class="bc c4"><div class="bico l-blue">⚡</div><div class="bcat">Frontend</div><div class="tags"><span class="tag">Angular</span><span class="tag">AngularJS</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">RxJS</span><span class="tag">NgRx</span></div></div>
+    <div class="bc c4"><div class="bico l-pink">🎨</div><div class="bcat">UI & Styling</div><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3/SCSS</span><span class="tag">Bootstrap</span><span class="tag">Angular Material</span><span class="tag">Tailwind</span><span class="tag">Figma</span></div></div>
+    <div class="bc c3 bc-blue"><div class="big">52<em>+</em></div><div class="lbl">Apps shipped to App Store & Play Store</div></div>
+    <div class="bc c3"><div class="bico l-coral">🔗</div><div class="bcat">APIs & Backend</div><div class="tags"><span class="tag">REST APIs</span><span class="tag">Firebase</span><span class="tag">WebSockets</span><span class="tag">Node.js</span><span class="tag">MySQL</span></div></div>
+    <div class="bc c3"><div class="bico l-purple">🛠️</div><div class="bcat">Integrations</div><div class="tags"><span class="tag">Razorpay</span><span class="tag">OneSignal</span><span class="tag">FCM</span><span class="tag">Google Maps</span><span class="tag">WhatsApp API</span></div></div>
+    <div class="bc c3"><div class="bico l-yellow">🔧</div><div class="bcat">Tools</div><div class="tags"><span class="tag">Git/GitHub</span><span class="tag">Bitbucket</span><span class="tag">Jira</span><span class="tag">Agile/Scrum</span><span class="tag">Postman</span></div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="divider"></div>
+<div class="sw" id="projects">
+  <div class="sh fu"><span class="stag">Portfolio</span><h2 class="stitle">Featured Projects</h2></div>
+  <div class="pgrid fu">
+
+    <div class="pcard">
+      <div class="pimg g1"><span>🏥</span><img src="mhealth.png" alt="MHealth" onerror="this.remove()"></div>
+      <div class="pbody">
+        <div class="ptype">Healthcare · Mobile App</div>
+        <div class="pname">MHealth – HIMS Mobile</div>
+        <div class="pdesc">Hospital management system mobile app for patient services, radiology reports, and appointment booking across iOS & Android.</div>
+        <div class="pfeats"><span class="feat">Appointments</span><span class="feat">Radiology Reports</span><span class="feat">PDF Viewer</span><span class="feat">FCM</span></div>
+        <div class="pfooter"><div class="pstack">Ionic · Angular · Firebase</div></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pimg g2"><span>🏠</span><img src="beyanco.png" alt="Beyanco" onerror="this.remove()"></div>
+      <div class="pbody">
+        <div class="ptype">PropTech · AI Dashboard</div>
+        <div class="pname">Beyanco AI Platform</div>
+        <div class="pdesc">AI-powered property dashboard with 360° room visualization, real-time analytics and smart booking management.</div>
+        <div class="pfeats"><span class="feat">360° Views</span><span class="feat">Analytics</span><span class="feat">Booking</span><span class="feat">Real-time</span></div>
+        <div class="pfooter"><div class="pstack">Angular · TypeScript · REST API</div></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pimg g3"><span>💍</span><img src="logainvies.png" alt="Logainvites" onerror="this.remove()"></div>
+      <div class="pbody">
+        <div class="ptype">Web · Digital Invitations</div>
+        <div class="pname">Wedding Theme Platform</div>
+        <div class="pdesc">Digital wedding invitation platform with 27 themes, BGM, gallery, live streaming and online gifts — like Logainvites.</div>
+        <div class="pfeats"><span class="feat">27 Themes</span><span class="feat">BGM</span><span class="feat">Gallery</span><span class="feat">Live Stream</span></div>
+        <div class="pfooter"><div class="pstack">PHP · HTML/CSS · MySQL</div></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pimg g4"><span>🩺</span><img src="bio.png" alt="Doctle" onerror="this.remove()"></div>
+      <div class="pbody">
+        <div class="ptype">Healthcare · Mobile App</div>
+        <div class="pname">Doctor Slot Booking</div>
+        <div class="pdesc">Cross-platform app for doctor appointment scheduling with slot management, push notifications and Razorpay payment.</div>
+        <div class="pfeats"><span class="feat">Slot Booking</span><span class="feat">Razorpay</span><span class="feat">Notifications</span><span class="feat">Doctor Profiles</span></div>
+        <div class="pfooter"><div class="pstack">Ionic · Angular · Razorpay</div></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pimg g5"><span>🌐</span><img src="azhal.png" alt="Azhal IT" onerror="this.remove()"></div>
+      <div class="pbody">
+        <div class="ptype">Corporate · Web</div>
+        <div class="pname">Azhal IT Solutions</div>
+        <div class="pdesc">Corporate website with full admin CMS dashboard for an IT services company — responsive, cross-browser, SEO-optimized.</div>
+        <div class="pfeats"><span class="feat">Responsive UI</span><span class="feat">Admin CMS</span><span class="feat">Blog</span><span class="feat">SEO</span></div>
+        <div class="pfooter"><div class="pstack">HTML · CSS · Bootstrap · PHP</div><a href="https://azhalitsolutions.com" class="plive" target="_blank">Live ↗</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="divider"></div>
+<div class="sw" id="experience">
+  <div class="sh fu"><span class="stag">Career</span><h2 class="stitle">Work Experience</h2></div>
+  <div class="expg fu">
+
+    <div class="ecard">
+      <div class="edot-col"><div class="edot"></div><div class="eline"></div></div>
+      <div>
+        <div class="etop"><div class="erole">Mobile Application Developer</div><div class="edate">Mar 2022 – Present</div></div>
+        <div class="eco">Ideaedu Technologies Pvt. Ltd. · Chennai, India</div>
+        <ul class="epts">
+          <li>Built cross-platform mobile apps using Ionic, Angular, Cordova & Capacitor for Healthcare (HIMS/HRM) and Education domains.</li>
+          <li>Implemented push notifications via OneSignal & FCM with in-app deep linking for enhanced user engagement.</li>
+          <li>Integrated Razorpay, Google Maps APIs, WhatsApp APIs (Wati, Chatway, Times Mobile) and email providers.</li>
+          <li>Optimized performance using lazy loading, caching, and RxJS/NgRx state management.</li>
+          <li>Managed complete app release lifecycle — deployed 30+ Android & 22+ iOS apps to their respective stores.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ecard">
+      <div class="edot-col"><div class="edot"></div><div class="eline"></div></div>
+      <div>
+        <div class="etop"><div class="erole">Frontend Developer</div><div class="edate">Jan 2022 – Present</div></div>
+        <div class="eco">Ideaedu Technologies Pvt. Ltd. · Chennai, India</div>
+        <ul class="epts">
+          <li>Built SPAs with Angular — optimized routing, lazy loading, and dynamic components.</li>
+          <li>Designed responsive UI using SCSS, Bootstrap and Angular Material.</li>
+          <li>Integrated REST APIs, WebSockets and Firebase for real-time data exchange.</li>
+          <li>Collaborated in Agile/Scrum with backend developers, designers and QA teams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ecard">
+      <div class="edot-col"><div class="edot"></div></div>
+      <div>
+        <div class="etop"><div class="erole">Web Developer & E-Commerce</div><div class="edate">Mar 2021 – Dec 2022</div></div>
+        <div class="eco">Ideaedu Technologies Pvt. Ltd. · Chennai, India</div>
+        <ul class="epts">
+          <li>Built and customized WordPress e-commerce sites with MySQL and RESTful API integration.</li>
+          <li>Optimized load speed and cross-browser compatibility (Chrome, Firefox, Edge, Safari).</li>
+          <li>Managed CMS performance, security and responsive layouts for all device sizes.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="divider"></div>
+<div class="sw fu">
+  <div class="sh"><span class="stag">Impact</span><h2 class="stitle">Key Achievements</h2></div>
+  <div class="achg">
+    <div class="acard"><span class="aemoji">📱</span><div class="anum">52+</div><div class="albl">Apps deployed to App Store & Google Play Store</div></div>
+    <div class="acard"><span class="aemoji">🏥</span><div class="anum">HIMS</div><div class="albl">Scalable healthcare systems serving real hospitals</div></div>
+    <div class="acard"><span class="aemoji">🔔</span><div class="anum">FCM</div><div class="albl">Push notification systems boosting user engagement</div></div>
+    <div class="acard"><span class="aemoji">💳</span><div class="anum">Razorpay</div><div class="albl">Secure payment gateway integrated across apps</div></div>
+    <div class="acard"><span class="aemoji">⚡</span><div class="anum">Perf+</div><div class="albl">Load time optimized via lazy loading & code splitting</div></div>
+    <div class="acard"><span class="aemoji">💬</span><div class="anum">5+</div><div class="albl">WhatsApp API providers integrated (Wati, Chatway, Canny…)</div></div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="divider"></div>
+<div class="sw fu">
+  <div class="sh"><span class="stag">Education</span><h2 class="stitle">Qualifications</h2></div>
+  <div class="qg">
+    <div class="qcard"><div class="qlab">🎓 Degree</div><div class="qname">B.E. in Production Engineering</div><div class="qsub">University College of Engineering, Kanchipuram<br>Aug 2015 – May 2019</div></div>
+    <div class="qcard">
+      <div class="qlab">📜 Certifications</div>
+      <ul class="clist">
+        <li>🔗 Blockchain Certification</li>
+        <li>🐍 Hands-on Training in Python</li>
+        <li>📡 Network Management (BSNL)</li>
+        <li>🐍 Python Workshop</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="divider"></div>
+<div class="sw" id="contact">
+  <div class="sh fu"><span class="stag">Contact</span><h2 class="stitle">Let's Work Together</h2></div>
+  <div class="cw fu">
+    <div class="ccard">
+      <h3>Open to new<br>opportunities 🚀</h3>
+      <p>Looking for full-time roles, freelance projects, or exciting mobile app collaborations.</p>
+      <div class="citems">
+        <div class="ci"><div class="cico">📧</div><div class="cval"><a href="mailto:vinoth3941@gmail.com">vinoth3941@gmail.com</a></div></div>
+        <div class="ci"><div class="cico">📞</div><div class="cval">+91 8489816731</div></div>
+        <div class="ci"><div class="cico">💼</div><div class="cval"><a href="https://linkedin.com/in/vinothkumar" target="_blank">linkedin.com/in/vinothkumar</a></div></div>
+        <div class="ci"><div class="cico">🐙</div><div class="cval"><a href="https://github.com/vinothkumar" target="_blank">github.com/vinothkumar</a></div></div>
+        <div class="ci"><div class="cico">📍</div><div class="cval">Chennai, Tamil Nadu, India</div></div>
+      </div>
+    </div>
+    <div class="cside">
+      <div class="ctacard">
+        <span class="cemoji">📨</span>
+        <h4>Send a Message</h4>
+        <p>Available for Ionic Angular mobile development, cross-platform apps and UI-heavy projects.</p>
+        <a href="mailto:vinoth3941@gmail.com" class="btn-dark" style="width:100%;justify-content:center;">Email Me →</a>
+      </div>
+      <div class="ctacard">
+        <span class="cemoji">📄</span>
+        <h4>Download Resume</h4>
+        <p>Get my full resume with all experience, projects and achievements in PDF.</p>
+        <a href="#" class="btn-out" style="width:100%;justify-content:center;">⬇ Download PDF</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <strong>Vinothkumar S</strong> · Mobile Application Developer · Chennai, India<br>
+  <span style="margin-top:0.4rem;display:block;">Ionic · Angular · Capacitor · TypeScript · 52+ Apps Deployed</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('vis'); }), { threshold: 0.08 });
+  document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+  const secs = document.querySelectorAll('[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (scrollY >= s.offsetTop - 220) cur = s.id; });
+    links.forEach(a => {
+      const active = a.getAttribute('href') === '#' + cur;
+      if (!a.classList.contains('nav-hire')) {
+        a.style.color = active ? '#3b5bff' : '';
+        a.style.background = active ? 'rgba(59,91,255,0.07)' : '';
+      }
+    });
+  });
+</script>
+</body>
+</html>
